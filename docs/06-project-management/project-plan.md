@@ -4,7 +4,7 @@ Phases and exit criteria: [roadmap](../01-product/roadmap-mvp.md). Estimates ass
 
 | Milestone | Target | Depends on | Done when |
 |---|---|---|---|
-| M0 Scaffold verified | Week 1 | Mac setup | Runs end to end; defects fixed on `dev` |
+| M0 Scaffold verified | Week 1 | Mac setup | Runs end to end; defects fixed on `dev-claude` |
 | M1 Real data baseline | Week 2 | Field capture | 30 real restaurants; effort per restaurant measured |
 | M2 Eval baseline + embedding choice | Week 2 | M1 | Thresholds recorded in [evaluation plan](../05-quality/evaluation-plan.md) |
 | M3 Platform alpha | Week 5 | M2 | Schema, search, grounded chat, API on staging |

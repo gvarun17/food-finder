@@ -1,6 +1,6 @@
 # Developer Onboarding
 
-See the root `README.md` for setup. Quick start:
+The application code currently lives on the [`dev-claude`](https://github.com/gvarun17/food-finder/tree/dev-claude) branch; check it out first (`git checkout dev-claude`). See its root `README.md` for full setup. Quick start:
 1. `docker compose up -d` (pgvector/pgvector:pg16)
 2. `cp .env.example .env`, set `ANTHROPIC_API_KEY`
 3. `uv sync` (or pip install from `pyproject.toml`)
