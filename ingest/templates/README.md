@@ -78,3 +78,23 @@ Half and full portions are separate rows with the portion in the name: `Chicken 
    `diff <(head -1 ingest/templates/items.csv) <(head -1 ~/Downloads/items.csv)`
 
 The test `tests/test_capture_templates.py` keeps these templates, the rules and the examples consistent.
+
+## Faster capture: read menu photos with a model
+Instead of typing every dish, photograph the menu (with the owner's permission, see the [permission note](../../docs/04-security-compliance/permission-note.md)) and let a Claude vision model draft `items.csv` rows.
+
+```
+export ANTHROPIC_API_KEY=sk-ant-...        # from console.anthropic.com
+uv run python -m ingest.menu_reader \
+    --restaurant-key madhapur-spice-tiffins \
+    --images photos/menu1.jpg photos/menu2.jpg \
+    --out data/items.csv
+```
+
+- Several photos of one restaurant go in one run. Duplicate dishes across photos are merged.
+- Photo tips: flat, even light, no glare, one menu page per photo, text filling the frame, upright.
+- The model copies only printed text. `diet` and `spice_level` stay `unknown` unless the menu shows a mark or word. Never infer them from the dish name.
+- Anything unreadable or doubtful gets `REVIEW:` at the start of `notes`, and an unreadable price is left blank. Search the file for `REVIEW:`.
+- **A person must check every price and every diet value against the real menu**, then delete the `REVIEW:` text and the `[source: ...]` note. A model can misread a digit without flagging it.
+- The restaurant row (`restaurants.csv`, permission fields included) is still filled in by hand. Photos do not replace the permission step.
+- Photos stay on your computer and in `data/` (git-ignored). Each photo is sent to the Anthropic API for reading; do not send photos you lack permission to use.
+- Cost: a few photos of one menu cost a few cents of API usage. This is billed to the API key, separately from a claude.ai subscription.
