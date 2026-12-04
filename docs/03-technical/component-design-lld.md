@@ -1,5 +1,7 @@
 # Component Design (Low-Level)
 
+> Code paths below refer to the [`dev-claude`](https://github.com/gvarun17/food-finder/tree/dev-claude) branch.
+
 Per-component detail (tools, interfaces, failure handling, targets) lives in the Claude Doc v1.0 linked from [architecture-hld.md](architecture-hld.md). This file is the in-repo contract for each component: what it owns, its interfaces, and where its code lives.
 
 | ID | Owns | Inputs → Outputs | Failure handling | Code (current / planned) |

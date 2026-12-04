@@ -1,6 +1,6 @@
 # Data Model and Data Dictionary
 
-## Current (v0.1 scaffold): `scripts/schema.sql`
+## Current (v0.1 scaffold): `scripts/schema.sql` (on the `dev-claude` branch)
 Two tables, `restaurants` and `menu_items`; HNSW index on `menu_items.embedding vector(384)`. `is_fake` marks development data that must never ship.
 
 ## Target (production)
