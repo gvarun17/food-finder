@@ -57,3 +57,6 @@ API (optional): `uv run uvicorn app.main:app --reload`, then
 - Grounding check only compares ₹ prices, and only prints a warning.
 - No auth, rate limiting or persistence for API sessions.
 - Check the current Claude model name in Anthropic's docs; `CLAUDE_MODEL` is set in `.env`.
+
+## Documentation
+Project docs (product, design, technical, security, quality, operations) are in [`docs/`](docs/README.md).
