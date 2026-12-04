@@ -1,9 +1,7 @@
 # Data Model and Data Dictionary
 
-## Current (v0.1 scaffold): `scripts/schema.sql` (on the `dev-claude` branch)
-Two tables, `restaurants` and `menu_items`; HNSW index on `menu_items.embedding vector(384)`. `is_fake` marks development data that must never ship.
-
 ## Target (production)
+Built from scratch via Alembic migrations (issues for the data store). Seed and test data must be clearly marked fake and never ship.
 ```
 restaurants(id, name, name_te, area, address, lat, lng, place_id*, phone, cuisines[], price_band, hours JSONB,
             status[draft|live|hidden], source, licence, verified_at, created_at, updated_at)

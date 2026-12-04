@@ -9,4 +9,3 @@ Record each unknown, the experiment, and the result. Newest first.
 | S3 | Can Claude reliably return only ids + reasons? | 200 queries, count schema violations | < 1% invalid | _pending_ |
 | S4 | Minutes of effort per restaurant for field capture | Time 30 real captures | median minutes known | _pending_ |
 | S5 | OSM data usable and licence-safe? | Extract Hyderabad POIs; legal review | go / no-go | _pending_ |
-| S6 | Does the v0.1 scaffold run end to end? | Run on a Mac, fix defects | `chat.py` and `/v1/chat` pass | _pending_ |

@@ -5,7 +5,7 @@
 | Unit | Filters, validators, renderers, parsers | pytest | Every PR |
 | Integration | Search against real Postgres+pgvector; API routes | pytest + Postgres service container | Every PR |
 | Contract | API matches [openapi.yaml](../03-technical/api-spec/openapi.yaml) | schemathesis / openapi validator | Every PR |
-| Retrieval eval | Hard filters, recall@10, MRR | `scripts/run_eval.py`, [eval/](https://github.com/gvarun17/food-finder/tree/dev-claude/eval) (on `dev-claude`) | Every PR (gate) |
+| Retrieval eval | Hard filters, recall@10, MRR | eval harness under `eval/` | Every PR (gate) |
 | Grounding eval | Ids valid, no foreign prices/names | eval harness | Every PR (gate) |
 | LLM answer eval | Quality via judge + human spot check | eval harness | Nightly / pre-release |
 | E2E | Chat flow in browser | Playwright | Pre-release |

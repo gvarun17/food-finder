@@ -3,7 +3,7 @@
 Diagram: [C11](../03-technical/diagrams/C11_cicd.png).
 
 ## Branching
-Until the code is merged back, the application code lives on `dev-claude`; `main` and `dev` currently hold docs only.
+The application is built from scratch on `dev` (feature branches off `dev`). The old prototype on `dev-claude` is not used.
 
 `main` = released · `dev` = integration · short-lived `feature/*`, `fix/*`, `docs/*` branches → PR to `dev` → release PR `dev` → `main`. Protected branches; PR review and green CI required. Conventional commit messages.
 

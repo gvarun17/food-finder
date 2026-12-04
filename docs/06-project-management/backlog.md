@@ -4,7 +4,7 @@ Track in GitHub Issues/Projects; this file is the seed. Priority: P0 now, P1 pil
 
 | Epic | Story | P |
 |---|---|---|
-| Foundations | Run scaffold on Mac and fix defects | P0 |
+| Foundations | Set up the project from scratch (layout, tooling, local database) | P0 |
 | Data | Field capture of 30 restaurants; measure effort | P0 |
 | Data | Capture tool/form for surveyors | P1 |
 | Eval | Write 100 labeled queries (EN/TE/HI/Hinglish) | P0 |

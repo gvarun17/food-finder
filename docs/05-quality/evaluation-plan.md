@@ -1,6 +1,6 @@
 # Evaluation Plan (Golden Sets and Release Gates)
 
-Diagram: [C14](../03-technical/diagrams/C14_evaluation.png). Current seed: `eval/search_cases.json` (11 deterministic cases).
+Diagram: [C14](../03-technical/diagrams/C14_evaluation.png). The harness and the first cases are built from scratch under `eval/`.
 
 ## Datasets (versioned in git)
 - **Golden queries:** 100+ labeled, EN / Telugu / Hindi / Hinglish. Each: query, expected filters, set of acceptable item ids.
