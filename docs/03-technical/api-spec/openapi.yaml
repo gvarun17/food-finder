@@ -1,0 +1,158 @@
+openapi: 3.1.0
+info:
+  title: Hyderabad Food Finder API
+  version: 0.2.0
+  description: >
+    Contract-first spec. `/health` and `POST /v1/chat` exist in the v0.1 scaffold (non-streaming,
+    in-memory sessions). Everything else is planned for phase 1 and 2.
+servers:
+  - url: http://localhost:8000
+    description: local
+paths:
+  /health:
+    get:
+      summary: Liveness
+      responses:
+        "200": {description: OK}
+  /v1/chat:
+    post:
+      summary: Send a diner message and receive a grounded answer
+      description: When the Accept header is text/event-stream (planned) the reply streams as SSE events `token`, `cards`, `done`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ChatIn"}
+      responses:
+        "200":
+          description: Answer
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ChatOut"}
+        "429": {description: Rate limited}
+        "422": {description: Validation error}
+  /v1/restaurants/{id}:
+    get:
+      summary: Restaurant detail (planned)
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer}}
+      responses:
+        "200":
+          description: Restaurant with available menu items
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Restaurant"}
+        "404": {description: Not found}
+  /v1/feedback:
+    post:
+      summary: Report wrong information (planned)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/Report"}
+      responses:
+        "202": {description: Accepted}
+  /v1/owner/changes:
+    post:
+      summary: Propose a menu change (phase 2)
+      security: [{ownerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ChangeProposal"}
+      responses:
+        "201":
+          description: Proposal with diff and single-use confirmation token
+  /v1/owner/changes/{id}/confirm:
+    post:
+      summary: Confirm and apply a proposed change (phase 2)
+      security: [{ownerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties: {token: {type: string}}
+      responses:
+        "200": {description: Applied}
+        "410": {description: Token expired or used}
+  /v1/owner/changes/{id}/undo:
+    post:
+      summary: Undo an applied change within 24 h (phase 2)
+      security: [{ownerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      responses:
+        "200": {description: Reverted}
+components:
+  securitySchemes:
+    ownerAuth: {type: http, scheme: bearer}
+  schemas:
+    ChatIn:
+      type: object
+      required: [message]
+      properties:
+        session_id: {type: string}
+        message: {type: string, maxLength: 1000}
+        language: {type: string, enum: [en, te, hi, auto], default: auto}
+    ChatOut:
+      type: object
+      properties:
+        session_id: {type: string}
+        reply: {type: string}
+        cards:
+          type: array
+          items: {$ref: "#/components/schemas/Card"}
+    Card:
+      type: object
+      properties:
+        restaurant_id: {type: integer}
+        restaurant: {type: string}
+        area: {type: string}
+        open_now: {type: boolean, nullable: true}
+        verified_at: {type: string, format: date-time, nullable: true}
+        dishes:
+          type: array
+          items:
+            type: object
+            properties:
+              item_id: {type: integer}
+              name: {type: string}
+              price_inr: {type: integer}
+              is_veg: {type: boolean}
+              reason: {type: string}
+    Restaurant:
+      type: object
+      properties:
+        id: {type: integer}
+        name: {type: string}
+        area: {type: string}
+        hours: {type: object}
+        menu:
+          type: array
+          items: {type: object}
+    Report:
+      type: object
+      required: [item_id, reason]
+      properties:
+        item_id: {type: integer}
+        reason: {type: string, enum: [price, closed, missing, other]}
+        note: {type: string, maxLength: 500}
+    ChangeProposal:
+      type: object
+      required: [restaurant_id, ops]
+      properties:
+        restaurant_id: {type: integer}
+        ops:
+          type: array
+          items:
+            type: object
+            properties:
+              item_id: {type: integer}
+              field: {type: string, enum: [price_inr, is_available]}
+              value: {}
