@@ -1,5 +1,7 @@
 # Roadmap and MVP Scope
 
+Detailed goals, deliverables and exit checks for each phase: [phases/](phases/README.md).
+
 Durations are planning estimates for one to two engineers.
 
 | Phase | Weeks | Scope | Exit criteria |
