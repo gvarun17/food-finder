@@ -1,0 +1,4 @@
+restaurant_key,item_key,name,name_te,description,price_inr,diet,spice_level,course,is_available,tags,notes
+example-fake-kitchen,example-fake-kitchen/veg-biryani,Veg Biryani,,Basmati rice with vegetables,220,veg,medium,rice,yes,biryani;vegetarian,FAKE EXAMPLE ROW
+example-fake-kitchen,example-fake-kitchen/chicken-biryani-(half),Chicken Biryani (Half),,,180,non-veg,hot,rice,yes,biryani;chicken,FAKE EXAMPLE ROW
+example-fake-kitchen,example-fake-kitchen/mystery-curry,Mystery Curry,,,150,unknown,unknown,main,no,,FAKE EXAMPLE ROW - diet unknown stays unknown

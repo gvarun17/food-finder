@@ -1,0 +1,2 @@
+restaurant_key,name,name_te,area,address,lat,lng,phone,cuisines,price_band,hours,status,source,licence,permission_given_by,permission_date,permission_method,captured_by,captured_at,verified_at,notes
+example-fake-kitchen,Example Fake Kitchen,,example-area,"1 Example Street, Example Area",,,,hyderabadi;biryani,mid,"Mon-Fri 11:00-15:00,18:00-23:00; Sat-Sun 11:00-23:00",draft,field_survey,own_survey_with_permission,Example Owner (owner),2026-01-01,verbal,Example Surveyor,2026-01-01,2026-01-01,FAKE EXAMPLE ROW - not a real restaurant
